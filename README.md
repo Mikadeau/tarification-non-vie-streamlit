@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/logo_team.png" width="170" alt="Logo TEAM">
+  <img src="assets/logo_dataactu.png" width="130" alt="Logo DataActu">
 </p>
 
 <h1 align="center">Tarification non vie avec Python</h1>
 <p align="center"><b>Assurance habitation · garanties Dégât des eaux et Vol · GLM fréquence × coût moyen · dashboard Streamlit</b><br>
-<i>Master II EURIA · Think SMART, Solve SMARTer.</i><br><br>
-<a href="https://smart-tarif-habitation.streamlit.app/"><b>▶ Ouvrir l'application en ligne : smart-tarif-habitation.streamlit.app</b></a></p>
+<i>DataActu · Mesurer le risque, éclairer la décision, créer de la valeur · Master II EURIA</i><br><br>
+<a href="https://smart-tarif-habitation.streamlit.app/"><b>Ouvrir l'application en ligne : smart-tarif-habitation.streamlit.app</b></a></p>
 
 <p align="center">
   <a href="https://smart-tarif-habitation.streamlit.app/"><img src="https://img.shields.io/badge/Streamlit-app%20en%20ligne-D4A017?logo=streamlit&logoColor=white" alt="Streamlit"></a>
@@ -86,7 +86,7 @@ projet_tarification_streamlit/
 │   ├── marche.py             # marché concurrentiel, marge optimale
 │   ├── graves.py             # mean excess, écrêtement, surcharge
 │   ├── graphiques.py         # tous les graphiques Plotly (notebooks + app)
-│   └── theme.py              # charte bleu nuit / or du logo
+│   └── theme.py              # charte bleu nuit / or
 ├── notebooks/                # exercices I à VII exécutés et commentés
 ├── scripts/entrainer_modeles.py   # entraîne et sauvegarde les modèles (≈ 10 min)
 ├── models/                   # tarif.json + résultats pré-calculés (parquet)
@@ -120,5 +120,5 @@ Les modèles sont pré-entraînés (`models/`) : l'application ne réestime que 
 la mémoire de l'offre gratuite.
 
 ---
-<p align="center"><sub>Graphiques : Plotly, charte extraite du logo (bleu nuit #001431, bleu royal #1E4FBF, or #D4A017 / #F5C542).
+<p align="center"><sub>Graphiques : Plotly, charte (bleu nuit #001431, bleu royal #1E4FBF, or #D4A017 / #F5C542).
 Contours des départements : <a href="https://github.com/gregoiredavid/france-geojson">france-geojson</a>.</sub></p>

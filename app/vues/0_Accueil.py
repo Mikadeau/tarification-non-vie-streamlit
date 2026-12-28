@@ -6,9 +6,10 @@ from src import graphiques as GR
 from src import theme as T
 from src.indicateurs import indicateurs_globaux, table_par_exercice
 
-C.configurer("Accueil")
+C.configurer()
 C.bandeau("Tarification non vie · Assurance habitation",
-          "Modèles GLM fréquence × coût moyen sur 1,1 million de contrats · garanties Dégât des eaux et Vol · 2006-2013")
+          "Modèles GLM fréquence × coût moyen sur 1,1 million de contrats · garanties Dégât des eaux (DDE) et Vol · 2006-2013",
+          accueil=True)
 
 bd = C.base()
 g_dde, g_vol = indicateurs_globaux(bd, "DDE"), indicateurs_globaux(bd, "Vol")
@@ -21,30 +22,31 @@ C.kpis([
     ("Prime pure Vol", T.fmt_eur(g_vol["Prime pure"], 2), f"fréquence {T.fmt_pct(g_vol['Fréquence'])}"),
 ])
 
-col1, col2 = st.columns([3, 2])
-with col1:
-    C.graphe(GR.kpi_exercice(table_par_exercice(bd, "DDE"), "DDE"))
-with col2:
-    st.markdown("### La démarche")
-    st.markdown("""
-<div class='insight'><span class='tag'>Prime pure = Fréquence × Coût moyen</span>
-On modélise séparément <b>le nombre de sinistres</b> (GLM de Poisson, l'exposition en <i>offset</i>)
-et <b>le coût moyen d'un sinistre</b> (GLM Gamma, lien log, pondéré par le nombre de sinistres).
-Le produit des deux donne la <b>prime pure</b>, la prime commerciale ajoute la marge.</div>
-""", unsafe_allow_html=True)
-    st.markdown("""
-| Page | Contenu |
-|---|---|
-| 📊 **Portefeuille** | Indicateurs par exercice, sinistres extrêmes |
-| 🔎 **Analyses univariées** | Fréquence et CM par variable, âge, carte, V de Cramer, lois |
-| 📈 **GLM Fréquence** | Comparaison de modèles, relativités, sélection de variables |
-| 💶 **Coût et prime pure** | GLM Gamma, validation, lift, Lorenz |
-| 🧮 **Simulateur** | Tarif d'un logement en temps réel |
-| ⚔️ **Marché concurrentiel** | 3 assureurs, antisélection, marge optimale |
-| 🌪️ **Sinistres graves** | Écrêtement et mutualisation |
-""")
+SOMMAIRE = [
+    ("1_Portefeuille.py", "Portefeuille", "indicateurs par exercice, sinistres extrêmes"),
+    ("2_Analyses_univariees.py", "Analyses de sinistralité", "variables, âge, carte, lois"),
+    ("3_GLM_Frequence.py", "GLM fréquence", "comparaison, relativités, sélection"),
+    ("4_Cout_et_Prime_pure.py", "Coût et prime pure", "GLM Gamma, lift, Lorenz"),
+    ("5_Simulateur_de_prime.py", "Simulateur de prime", "tarif d'un logement en temps réel"),
+    ("6_Marche_concurrentiel.py", "Marché concurrentiel", "3 assureurs, marge optimale"),
+    ("7_Sinistres_graves.py", "Sinistres graves", "écrêtement et mutualisation"),
+]
+c1, c2 = st.columns([3, 2])
+with c1:
+    C.graphe(GR.kpi_exercice(table_par_exercice(bd, "DDE"), "DDE"), hauteur=315)
+with c2:
+    with st.container(key="sommaire"):
+        st.markdown("### Explorer le projet")
+        for fichier, nom, contenu in SOMMAIRE:
+            st.page_link(f"vues/{fichier}", label=f"**{nom}** : {contenu}", width="stretch")
 
-C.encadre("Le découpage apprentissage / test suit l'énoncé du TD : <b>np.random.seed(2016)</b> puis "
-          "<b>np.random.choice(len(bd), 300 000)</b>. Les modèles sont estimés sur les 300 000 lignes d'apprentissage "
-          "et validés sur les 812 095 lignes de test.", "Méthodologie")
+c1, c2 = st.columns([3, 2])
+with c1:
+    C.encadre("On modélise séparément <b>le nombre de sinistres</b> (GLM de Poisson, l'exposition en <i>offset</i>) "
+              "et <b>le coût moyen d'un sinistre</b> (GLM Gamma, lien log, pondéré par le nombre de sinistres). "
+              "Le produit des deux donne la <b>prime pure</b>, la prime commerciale ajoute la marge.",
+              "Prime pure = Fréquence × Coût moyen")
+with c2:
+    C.encadre("Le découpage suit l'énoncé du TD (<b>seed 2016</b>) : les modèles sont estimés sur 300 000 lignes "
+              "d'apprentissage et validés sur les 812 095 lignes de test.", "Méthodologie")
 C.pied()

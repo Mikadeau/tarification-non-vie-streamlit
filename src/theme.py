@@ -1,4 +1,4 @@
-"""Charte graphique « TEAM » : bleu nuit et or métallique, extraite du logo."""
+"""Charte graphique du dashboard : bleu nuit et or métallique."""
 from __future__ import annotations
 
 import plotly.graph_objects as go
@@ -67,6 +67,12 @@ def titre(texte: str, sous_titre: str | None = None) -> dict:
         texte = (f"{texte}<br><span style='font-size:13px;color:{CHAMPAGNE};"
                  f"font-family:{POLICE}'>{sous_titre}</span>")
     return dict(text=texte)
+
+
+def texte_sur(couleur: str) -> str:
+    """Couleur de texte lisible (bleu nuit ou blanc) sur un aplat « #RRGGBB »."""
+    r, v, b = (int(couleur[i:i + 2], 16) for i in (1, 3, 5))
+    return NUIT if 0.299 * r + 0.587 * v + 0.114 * b > 135 else BLANC
 
 
 def fmt_eur(x: float, dec: int = 0) -> str:

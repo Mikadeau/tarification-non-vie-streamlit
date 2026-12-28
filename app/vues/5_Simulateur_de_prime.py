@@ -8,7 +8,7 @@ from src import theme as T
 from src.data import LIBELLES, ORDRE_MODALITES, REGROUPEMENT_KASSU
 from src.modeles import appliquer_tarif
 
-C.configurer("Simulateur")
+C.configurer()
 C.bandeau("Simulateur de prime", "Décrivez le logement : fréquence, coût moyen et prime pure DDE + Vol calculés "
                                  "instantanément par les GLM retenus")
 
@@ -26,7 +26,7 @@ AIDE = {"Kassu": "Capital mobilier assuré", "Local": "Maison, rez-de-chaussée,
         "Ante_DDE": "Nombre de sinistres DDE antérieurs", "DMG": "Indicateur DMG de la base"}
 FORMAT = {"Kassu": lambda m: f"{int(m[:-1]):,} €".replace(",", " ")}
 
-st.markdown("### 🏠 Le logement")
+st.markdown("### Le logement")
 profil = {}
 cols = st.columns(4)
 defauts = {"Nbpieces": "4-5", "Nbpers": "2", "Qualite": "Prop", "Kassu": "36000e", "Local": "Maison",
@@ -51,8 +51,8 @@ pp_dde, pp_vol = f_dde * cm_dde, f_vol * cm_vol
 pp = (pp_dde + pp_vol) * expo
 prime_com = pp * (1 + marge)
 
-st.markdown("### 💎 Le tarif")
-c1, c2, c3 = st.columns([1.2, 1, 1])
+st.markdown("### Le tarif")
+c1, c2 = st.columns([1, 1.7], vertical_alignment="center")
 with c1:
     st.markdown(f"<div class='prime-box'><div class='lbl'>Prime commerciale</div>"
                 f"<div class='val'>{T.fmt_eur(prime_com, 2)}</div>"
@@ -61,7 +61,6 @@ with c1:
 with c2:
     C.kpis([("Fréquence DDE", T.fmt_pct(f_dde), "sinistres / an"), ("Coût moyen DDE", T.fmt_eur(cm_dde), "par sinistre"),
             ("Prime pure DDE", T.fmt_eur(pp_dde, 2), "par an")])
-with c3:
     C.kpis([("Fréquence Vol", T.fmt_pct(f_vol), "sinistres / an"),
             ("Coût moyen Vol", T.fmt_eur(cm_vol), f"dont surcharge graves +{T.fmt_pct(k, 1)}"),
             ("Prime pure Vol", T.fmt_eur(pp_vol, 2), "par an")])
@@ -75,19 +74,19 @@ C.encadre(f"La prime pure DDE de ce logement est <b>{T.fmt_pct(abs(ecart), 0)} {
 
 c1, c2 = st.columns(2)
 with c1:
-    det = [("Base", d_fdde[0][1] * d_cdde[0][1])] + [(n, r) for n, r in d_fdde[1:]] + [(f"{n} (coût)", r) for n, r in d_cdde[1:]]
-    C.graphe(GR.waterfall_prime(det, "Construction de la prime pure DDE", "€"))
+    det = [("Base", d_fdde[0][1] * d_cdde[0][1])] + [(n, r) for n, r in d_fdde[1:]] + [(f"{LIBELLES.get(n, n)} (coût)", r) for n, r in d_cdde[1:]]
+    C.graphe(GR.waterfall_prime(det, "Construction de la prime pure DDE", "€"), hauteur=400)
 with c2:
     fig = go.Figure(go.Pie(labels=["Prime pure DDE", "Prime pure Vol", "Marge"],
                            values=[pp_dde * expo, pp_vol * expo, prime_com - pp], hole=0.6, sort=False,
                            marker=dict(colors=[T.BLEU_VIF, T.BRONZE, T.OR], line=dict(color=T.NUIT, width=4)),
-                           textinfo="label+percent", hovertemplate="%{label}<br>%{value:,.2f} €<extra></extra>"))
+                           textinfo="label+percent", textposition="outside", automargin=True, hovertemplate="%{label}<br>%{value:,.2f} €<extra></extra>"))
     fig.add_annotation(text=f"<b>{T.fmt_eur(prime_com, 0)}</b><br>par contrat", showarrow=False,
                        font=dict(color=T.OR_CLAIR, size=18))
     fig.update_layout(title=T.titre("Décomposition de la prime commerciale"), height=460, showlegend=False)
-    C.graphe(fig)
+    C.graphe(fig, hauteur=400)
 
-with st.expander("📋 Détail des relativités appliquées"):
+with st.expander("Détail des relativités appliquées"):
     lignes = [(tarif[m]["nom"], LIBELLES.get(n, n), profil.get(n, "-") if n != "Base" else "-", r)
               for m, d in [("freq_DDE", d_fdde), ("cout_DDE", d_cdde), ("freq_Vol", d_fvol), ("cout_Vol", d_cvol)]
               for n, r in d]

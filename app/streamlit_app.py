@@ -4,23 +4,28 @@ from pathlib import Path
 import streamlit as st
 
 ICI = Path(__file__).resolve().parent
-st.set_page_config(page_title="Tarification non vie · TEAM", page_icon=str(ICI.parent / "assets" / "logo_team.png"),
-                   layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="Tarification non vie · DataActu", page_icon=str(ICI.parent / "assets" / "logo_dataactu.png"),
+                   layout="wide", initial_sidebar_state="auto")
+
+
+def page(fichier: str, url: str, titre: str, icone: str, **kw):
+    return st.Page(ICI / "vues" / fichier, url_path=url, title=titre, icon=f":material/{icone}:", **kw)
+
 
 pages = {
     "Vue d'ensemble": [
-        st.Page(ICI / "vues" / "0_Accueil.py", url_path="accueil", title="Accueil", icon="🏛️", default=True),
-        st.Page(ICI / "vues" / "1_Portefeuille.py", url_path="portefeuille", title="Portefeuille", icon="📊"),
-        st.Page(ICI / "vues" / "2_Analyses_univariees.py", url_path="analyses", title="Analyses de sinistralité", icon="🔎"),
+        page("0_Accueil.py", "accueil", "Accueil", "home", default=True),
+        page("1_Portefeuille.py", "portefeuille", "Portefeuille", "bar_chart"),
+        page("2_Analyses_univariees.py", "analyses", "Analyses de sinistralité", "search"),
     ],
     "Modélisation": [
-        st.Page(ICI / "vues" / "3_GLM_Frequence.py", url_path="glm_frequence", title="GLM fréquence", icon="📈"),
-        st.Page(ICI / "vues" / "4_Cout_et_Prime_pure.py", url_path="cout_prime_pure", title="Coût et prime pure", icon="💶"),
-        st.Page(ICI / "vues" / "5_Simulateur_de_prime.py", url_path="simulateur", title="Simulateur de prime", icon="🧮"),
+        page("3_GLM_Frequence.py", "glm_frequence", "GLM fréquence", "show_chart"),
+        page("4_Cout_et_Prime_pure.py", "cout_prime_pure", "Coût et prime pure", "euro"),
+        page("5_Simulateur_de_prime.py", "simulateur", "Simulateur de prime", "calculate"),
     ],
     "Marché et risques": [
-        st.Page(ICI / "vues" / "6_Marche_concurrentiel.py", url_path="marche", title="Marché concurrentiel", icon="⚔️"),
-        st.Page(ICI / "vues" / "7_Sinistres_graves.py", url_path="sinistres_graves", title="Sinistres graves", icon="🌪️"),
+        page("6_Marche_concurrentiel.py", "marche", "Marché concurrentiel", "groups"),
+        page("7_Sinistres_graves.py", "sinistres_graves", "Sinistres graves", "warning"),
     ],
 }
 st.navigation(pages).run()

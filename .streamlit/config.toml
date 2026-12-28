@@ -4,7 +4,11 @@ primaryColor = "#D4A017"
 backgroundColor = "#001431"
 secondaryBackgroundColor = "#062A58"
 textColor = "#FFFFFF"
-font = "sans serif"
+font = "Montserrat:https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+headingFont = "'Playfair Display':https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap"
+
+[client]
+toolbarMode = "viewer"
 
 [server]
 headless = true
